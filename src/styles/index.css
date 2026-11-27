@@ -1,0 +1,58 @@
+:root {
+  color: #173a31;
+  background: #f6faf8;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #0c826c; outline-offset: 4px; }
+
+.main-container { width: min(1280px, calc(100% - 64px)); margin: 48px auto 64px; }
+.farmacia-portada {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 470px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #e3f3e9;
+}
+.farmacia-presentacion { padding: clamp(28px, 5vw, 80px); align-self: center; animation: aparecer 500ms ease-out both; }
+.farmacia-presentacion h2 { max-width: 12ch; margin: 0; font-size: clamp(2.3rem, 4.5vw, 4.65rem); line-height: 1.04; letter-spacing: -.055em; }
+.farmacia-presentacion p { max-width: 35ch; margin: 24px 0; color: #3e5d52; font-size: 1.13rem; line-height: 1.65; }
+.farmacia-foto { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 62% center; }
+.farmacia-acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.farmacia-boton { display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px; background: #075b46; border: 1px solid #075b46; border-radius: 10px; color: white; font-weight: 650; text-decoration: none; }
+.farmacia-boton:hover { background: #064634; }
+.farmacia-boton.secundario { color: #07513f; background: #f6fffa; }
+.farmacia-boton.secundario:hover { background: #d1e9dd; }
+.farmacia-servicios { margin-top: 50px; }
+.farmacia-servicios > h2 { margin: 0 0 22px; font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.04em; }
+.farmacia-tarjetas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.farmacia-servicio { position: relative; min-width: 0; border: 1px solid #d9e8e0; border-radius: 17px; padding: 22px; background: white; text-decoration: none; transition: transform 180ms ease, box-shadow 180ms ease; }
+.farmacia-servicio:hover { transform: translateY(-4px); box-shadow: 0 12px 22px #073c2814; }
+.farmacia-servicio img { width: 58px; height: 58px; object-fit: contain; border-radius: 12px; background: #e8f6ee; }
+.farmacia-servicio h3 { margin: 14px 0 6px; font-size: 1.05rem; }
+.farmacia-servicio p { margin: 0; color: #486358; line-height: 1.55; }
+.farmacia-servicio span { position: absolute; top: 20px; right: 20px; color: #075b46; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 900px) {
+  .farmacia-tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .main-container { width: calc(100% - 28px); margin: 22px auto 36px; }
+  .farmacia-portada { grid-template-columns: 1fr; border-radius: 20px; }
+  .farmacia-foto { height: 245px; }
+  .farmacia-servicios { margin-top: 32px; }
+  .farmacia-servicio { padding: 14px; }
+}
+@media (max-width: 370px) {
+  .farmacia-tarjetas { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .farmacia-presentacion { animation: none; }
+  .farmacia-servicio { transition: none; }
+  .farmacia-servicio:hover { transform: none; }
+}
