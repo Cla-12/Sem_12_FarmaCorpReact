@@ -1,6 +1,6 @@
 import { calcularMontoServicio } from '../utils/tarifario.js';
 
-export const modoDemo = !import.meta.env.VITE_API_URL?.trim();
+export const modoDemo = import.meta.env.VITE_MODO_DEMO !== "false";
 const clave = 'farmacorp.pedidos.demo';
 
 export const rolesDemo = {
